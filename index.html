@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta
+      name="description"
+      content="Trò chơi 25 câu hỏi ôn tập mối quan hệ biện chứng giữa vật chất và ý thức."
+    />
+    <title>Vật chất & Ý thức — Thử thách tư duy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Trang chủ">
+          <span class="brand-mark" aria-hidden="true">T<span>.</span></span>
+          <span class="brand-name">Tư duy<span> & tri thức</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="course-pill"><span class="pill-dot"></span> TRIẾT HỌC MÁC – LÊNIN</span>
+          <button class="sound-button" id="restart-button" type="button" aria-label="Chơi lại" title="Chơi lại">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9a7.5 7.5 0 0 1 12.8-2L20 12M4 17v-5h5m10.2 3a7.5 7.5 0 0 1-12.8 2L4 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> BÀI 1 · THỬ THÁCH KIẾN THỨC</div>
+            <h1 id="page-title">Vật chất <span>&</span><br />Ý thức</h1>
+            <p class="intro-description">Hiểu đúng mối quan hệ biện chứng, vững vàng từng luận điểm.</p>
+            <div class="intro-meta">
+              <span><span class="meta-icon">◷</span> Khoảng 10 phút</span>
+              <span class="meta-divider"></span>
+              <span><span class="meta-icon">✳</span> 25 câu hỏi</span>
+              <span class="meta-divider"></span>
+              <span><span class="meta-icon">↗</span> 3 dạng thử thách</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-glow"></div>
+            <div class="art-core"><span>V</span><i>&</i><span>Y</span></div>
+            <div class="art-label label-top">VẬT CHẤT</div>
+            <div class="art-label label-bottom">Ý THỨC</div>
+            <div class="art-spark spark-one">✳</div>
+            <div class="art-spark spark-two">✦</div>
+            <div class="art-small-dot"></div>
+          </div>
+        </section>
+
+        <section class="game-layout" aria-label="Khu vực câu hỏi">
+          <aside class="sidebar">
+            <div class="progress-card">
+              <div class="progress-heading">
+                <span>TIẾN ĐỘ CỦA BẠN</span>
+                <span class="progress-count" id="progress-count">01 <span>/ 25</span></span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+              <div class="progress-foot"><span id="progress-percent">4% hoàn thành</span><span class="streak"><span>✦</span> <b id="streak-count">0</b> liên tiếp</span></div>
+            </div>
+
+            <div class="score-card">
+              <div class="score-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4m-6-17h12v6a6 6 0 0 1-12 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4"/></svg>
+              </div>
+              <div><span class="score-label">ĐIỂM SỐ</span><strong id="score-value">0<span> điểm</span></strong></div>
+              <span class="score-spark" aria-hidden="true">✦</span>
+            </div>
+
+            <div class="question-nav">
+              <div class="nav-title"><span>CHẶNG ĐƯỜNG</span><span id="answered-count">0/25</span></div>
+              <div class="nav-list" id="question-nav" aria-label="Chọn câu hỏi"></div>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon">✳</div>
+              <div><strong>Mẹo nhỏ</strong><p>Đọc kỹ từng luận điểm. Một số câu có thể có nhiều đáp án đúng!</p></div>
+            </div>
+          </aside>
+
+          <section class="quiz-panel" id="quiz-panel">
+            <div class="question-topline">
+              <div class="question-badges">
+                <span class="question-number" id="question-number">CÂU 01</span>
+                <span class="type-badge" id="type-badge">CHỌN NHIỀU ĐÁP ÁN</span>
+              </div>
+              <button class="skip-button" id="skip-button" type="button">Bỏ qua <span>→</span></button>
+            </div>
+
+            <div class="question-content">
+              <h2 id="question-title"></h2>
+              <p class="question-hint" id="question-hint"></p>
+              <div class="answer-area" id="answer-area"></div>
+              <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            </div>
+
+            <div class="question-footer">
+              <span class="keyboard-hint" id="keyboard-hint">Chọn tất cả đáp án đúng nhé</span>
+              <button class="primary-button" id="check-button" type="button">Kiểm tra đáp án <span>→</span></button>
+            </div>
+          </section>
+        </section>
+      </main>
+      <footer class="footer"><span>HỌC ĐỂ HIỂU · HIỂU ĐỂ VẬN DỤNG</span><span>Thiết kế cho hành trình tri thức của bạn <b>✳</b></span></footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
