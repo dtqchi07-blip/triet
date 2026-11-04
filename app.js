@@ -372,7 +372,7 @@ function renderMatchQuestion(question) {
   $("#answer-area").className = "match-area";
   $("#answer-area").innerHTML = `
     <div class="match-column"><p class="match-heading">CỘT A · LUẬN ĐIỂM</p>
-      ${question.left.map((text, index) => `<div class="match-card match-source" draggable="true" tabindex="0" role="button" aria-label="Chọn: ${text}" data-left="${index}">${text}</div>`).join("")}
+      ${question.left.map((text, index) => `<div class="match-card match-source" draggable="true" tabindex="0" role="button" aria-pressed="false" aria-label="Chọn: ${text}" data-left="${index}">${text}</div>`).join("")}
     </div>
     <div class="match-column"><p class="match-heading">CỘT B · NỘI DUNG</p>
       ${shuffled.map((item) => `<div class="match-card match-target" tabindex="0" role="button" aria-label="Ô ghép: ${item.text}" data-right="${item.index}"><span class="target-text">${item.text}</span><small>Thả vào đây</small></div>`).join("")}
@@ -424,7 +424,7 @@ function checkAnswer() {
     state.streak = 0;
     showFeedback(false, `Chưa chính xác. ${question.explanation}`);
   }
-  $("#score-value").innerHTML = `${state.score}<span> điểm</span>`;
+  updateScoreCard();
   $("#streak-count").textContent = state.streak;
   $("#check-button").innerHTML = state.current === questions.length - 1 ? 'Xem kết quả <span>→</span>' : 'Câu tiếp theo <span>→</span>';
   renderNav();
@@ -468,6 +468,24 @@ function updateProgress() {
   $("#answered-count").textContent = `${answered}/${questions.length}`;
 }
 
+function updateScoreCard() {
+  const maxScore = questions.length * 10;
+  const level = Math.min(Math.floor(state.score / 50) + 1, 5);
+  const rankNames = ["TÂN BINH", "HỌC GIẢ", "NHÀ THÁM HIỂM", "CAO THỦ", "BẬC THẦY"];
+  const levelPoints = state.score >= maxScore ? 50 : state.score % 50;
+  const remaining = 50 - levelPoints;
+  $("#score-value").innerHTML = `${state.score}<span> XP</span>`;
+  $("#rank-badge").textContent = rankNames[level - 1];
+  $("#xp-fill").style.width = `${state.score >= maxScore ? 100 : levelPoints * 2}%`;
+  $("#xp-caption").textContent = state.score >= maxScore
+    ? `Cấp ${level} · Đã đạt cấp tối đa!`
+    : `Cấp ${level} · ${remaining} XP để lên cấp`;
+  const card = $(".score-card");
+  card.classList.remove("score-pop");
+  void card.offsetWidth;
+  card.classList.add("score-pop");
+}
+
 function renderResults() {
   updateProgress();
   renderNav();
@@ -504,7 +522,7 @@ function restart() {
   state.score = 0;
   state.streak = 0;
   $("#check-button").hidden = false;
-  $("#score-value").innerHTML = '0<span> điểm</span>';
+  updateScoreCard();
   $("#streak-count").textContent = "0";
   renderQuestion();
 }
@@ -528,6 +546,8 @@ function setMatch(leftIndex, rightIndex) {
     node.querySelector("small").textContent = `Ghép ${Number(left) + 1}`;
   });
   source.classList.add("has-match");
+  source.classList.remove("selected");
+  source.setAttribute("aria-pressed", "false");
 }
 
 nav.addEventListener("click", (event) => {
@@ -561,7 +581,10 @@ $("#answer-area").addEventListener("click", (event) => {
     if (Number.isInteger(state.pendingLeft)) {
       setMatch(state.pendingLeft, Number(target.dataset.right));
       state.pendingLeft = undefined;
-      document.querySelectorAll(".match-source").forEach((node) => node.classList.remove("selected"));
+      document.querySelectorAll(".match-source").forEach((node) => {
+        node.classList.remove("selected");
+        node.setAttribute("aria-pressed", "false");
+      });
     } else {
       state.pendingRight = Number(target.dataset.right);
     }
@@ -571,10 +594,16 @@ $("#answer-area").addEventListener("click", (event) => {
     if (Number.isInteger(state.pendingRight)) {
       setMatch(Number(source.dataset.left), state.pendingRight);
       state.pendingRight = undefined;
-      document.querySelectorAll(".match-source").forEach((node) => node.classList.remove("selected"));
+      document.querySelectorAll(".match-source").forEach((node) => {
+        node.classList.remove("selected");
+        node.setAttribute("aria-pressed", "false");
+      });
     } else {
       state.pendingLeft = Number(source.dataset.left);
-      document.querySelectorAll(".match-source").forEach((node) => node.classList.toggle("selected", node === source));
+      document.querySelectorAll(".match-source").forEach((node) => {
+        node.classList.toggle("selected", node === source);
+        node.setAttribute("aria-pressed", String(node === source));
+      });
     }
   }
 });
