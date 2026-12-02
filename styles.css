@@ -174,6 +174,26 @@ h1 > span { color: #96a0a9; font-weight: 500; }
 .answer-choice.wrong-answer { border: 2px solid #cb4352; background: #302326; }
 .answer-choice.wrong-answer .option-marker { border-color: #e15b68; color: #ff7b83; }
 .answer-choice:disabled { cursor: default; }
+.matching-list { display: grid; gap: 10px; padding-top: 15px; border-top: 1px solid var(--line); }
+.matching-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .75fr); align-items: center; gap: 14px; color: var(--ink); font-size: 13px; }
+.matching-row select, .fill-in-answer { min-height: 42px; padding: 8px 11px; border: 1px solid #3b3e42; border-radius: 6px; background: #222426; color: #e1e3e5; font: inherit; }
+.matching-row select:focus, .fill-in-answer:focus { outline: 2px solid #398af0; outline-offset: 1px; }
+.fill-in-answer { width: min(100%, 440px); margin-top: 18px; }
+.drag-drop-items { display: flex; flex-wrap: wrap; gap: 9px; padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-raised); }
+.draggable-item, .drop-item { padding: 9px 12px; border: 1px solid #526b87; border-radius: 5px; background: #293442; color: #dce8f5; font-size: 12px; line-height: 1.4; }
+.draggable-item { cursor: grab; }
+.drop-item { cursor: grab; }
+.draggable-item:active { cursor: grabbing; }
+.draggable-item:disabled, .drop-item:disabled { cursor: default; }
+.draggable-item.drag-item-active { outline: 2px solid #398af0; }
+.drop-targets { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+.drop-target { min-height: 100px; padding: 12px; border: 1px dashed #5c6268; border-radius: 6px; background: #202224; color: var(--ink); }
+.drop-target strong { display: block; margin-bottom: 10px; font-size: 12px; }
+.drop-target-ready, .drop-target:focus { border-color: #398af0; outline: 2px solid #398af033; }
+.drop-items { display: flex; flex-wrap: wrap; gap: 7px; }
+.drop-placeholder { color: var(--subtle); font-size: 11px; }
+.drop-target.correct-answer, .matching-row select.correct-answer { border: 2px solid #239d55; background: #1d2b24; }
+.fill-in-answer.correct-answer { border-color: #239d55; background: #1d2b24; }
 .answer-feedback { margin: 14px 0 0; padding: 10px 12px; border: 1px solid #6f4147; border-radius: 5px; background: #302326; color: #f19aa0; font-size: 11px; line-height: 1.45; }
 .answer-feedback.feedback-success { border-color: #2d7549; background: #1d2b24; color: #7fd29c; }
 .question-pager { position: fixed; z-index: 4; right: 0; bottom: 0; left: 292px; display: flex; height: 68px; align-items: center; justify-content: center; gap: 12px; padding: 8px 20px; border-top: 1px solid #303235; background: #1c1d1f; box-shadow: 0 -7px 22px #00000022; }
@@ -240,6 +260,11 @@ h1 > span { color: #96a0a9; font-weight: 500; }
 .light-theme .answer-choice.selected .option-marker { box-shadow: inset 0 0 0 3px #fff; }
 .light-theme .answer-choice.correct-answer { background: #eff8f1; }
 .light-theme .answer-choice.wrong-answer { background: #fff2f1; }
+.light-theme .matching-row select, .light-theme .fill-in-answer { border-color: #dfe3e6; background: #fff; color: #30373c; }
+.light-theme .drag-drop-items { background: #f7f8f9; }
+.light-theme .draggable-item, .light-theme .drop-item { border-color: #b6c8db; background: #edf4fb; color: #25384c; }
+.light-theme .drop-target { border-color: #b8c0c6; background: #fff; }
+.light-theme .drop-target.correct-answer, .light-theme .matching-row select.correct-answer, .light-theme .fill-in-answer.correct-answer { border-color: #239d55; background: #eff8f1; }
 .light-theme .question-pager { border-color: #dfe3e6; background: #fff; }
 .light-theme .pager-arrow, .light-theme .pager-number { border-color: #dfe3e6; background: #f7f8f9; color: #646d74; }
 .light-theme .pager-number.current { border-color: #347fe0; background: #347fe0; color: #fff; }
@@ -307,6 +332,8 @@ h1 > span { color: #96a0a9; font-weight: 500; }
   .question-hint { font-size: 10px; }
   .answer-options { grid-template-columns: 1fr; gap: 8px; padding-top: 11px; }
   .answer-choice { min-height: 49px; padding: 9px 10px; font-size: 10px; }
+  .matching-row { grid-template-columns: 1fr; gap: 7px; }
+  .drop-targets { grid-template-columns: 1fr; }
   .question-pager { left: 0; height: 62px; gap: 7px; padding: 7px 8px; }
   .pager-list { max-width: calc(100vw - 106px); gap: 5px; }
   .pager-number { flex-basis: 31px; width: 31px; height: 31px; font-size: 9px; }
